@@ -739,7 +739,7 @@ function renderSteps(){
   $("#groupLabel").textContent = S.group ? S.group : (isClass() ? "Class mode" : "No group yet");
   document.body.classList.toggle("classmode", isClass());
   $("#footNote").textContent = isClass()
-    ? "Class mode: the instructor runs the sim on the projector. Students record their own thinking on the worksheet."
+    ? "Class mode: we're working through this together. Write your own thinking on your worksheet as you go."
     : "Group work runs on one laptop. Your work saves in this browser, so stay on the same laptop.";
 }
 
@@ -832,13 +832,11 @@ function vSetup(){
     <p class="lede">${esc(CASE.bigQuestion)} Today you'll find out what your answer costs. ${esc(CASE.role)} You'll make two decisions, watch each one ripple around the loop, question the people it affects, and defend a final call to ${esc(CASE.boardName)}.</p>
     ${MODES.length < 2 ? "" : `<fieldset class="modes">
       <legend>How is this running today?</legend>
-      <label><input type="radio" name="mode" value="class" ${cls?"checked":""} ${S.startTs?"disabled":""}> <span><b>Class mode</b> · the instructor runs it on the projector and the room decides together. Students record their own thinking on the paper worksheet.</span></label>
-      <label><input type="radio" name="mode" value="group" ${cls?"":"checked"} ${S.startTs?"disabled":""}> <span><b>Group mode</b> · each group runs it on one laptop and downloads its record for Blackboard.</span></label>
+      <label><input type="radio" name="mode" value="class" ${cls?"checked":""} ${S.startTs?"disabled":""}> <span><b>Class mode</b> · we work through it together on the big screen and decide as a class. You write your own thinking on your paper worksheet.</span></label>
+      <label><input type="radio" name="mode" value="group" ${cls?"":"checked"} ${S.startTs?"disabled":""}> <span><b>Group mode</b> · your group runs it on one laptop, then downloads your record and uploads it to Blackboard.</span></label>
     </fieldset>`}
     ${cls ? `
       <div><label for="group">Section</label><input type="text" id="group" data-bind="group" value="${esc(S.group)}" placeholder="e.g. Section 003" autocomplete="off"></div>
-      <div class="callout"><b>Before class:</b> print one worksheet per student. It follows the sim step by step, and it's what students turn in for the 10 points.
-        <div class="row" style="margin-top:10px"><button class="btn ghost" type="button" id="dlWorksheet">Download the student worksheet (PDF)</button><span class="gate" id="wsMsg" aria-live="polite"></span></div></div>
     ` : `
       <div class="callout"><b>How today works.</b> One laptop runs the sim; keep the case notebook open on the others. The clock runs ${sessionMin()} minutes, ending with time to download your log and upload it to Blackboard. Your grade comes from the reasoning in your decision log, not from your loop scores.</div>
       <div><label for="group">Group name</label><input type="text" id="group" data-bind="group" value="${esc(S.group)}" autocomplete="off"></div>
@@ -864,14 +862,14 @@ function vBrief(){
   return `<section class="card stack">
     <div class="row between"><div class="eyebrow">Briefing · from your Monday and Wednesday prep</div><span class="timebox">about ${minOf("brief")} min</span></div>
     <h2>Before you take the meeting</h2>
-    <p class="lede">${cls ? "Take a show of hands on each question, then click the answer most of the room chose." : "Answer as a group; you get one try each."} Each answer links back to where it lives in this week's material.</p>
+    <p class="lede">${cls ? "Vote on each question with a show of hands. The class goes with the answer most people pick." : "Answer as a group; you get one try each."} Each answer links back to where it lives in this week's material.</p>
     ${qs}
     <p class="gate">${right} of ${Object.keys(S.recall.answers).length} answered correctly</p>
   </section>
   <section class="card stack">
     ${cls ? `<div class="eyebrow">The full loop</div>
     <h3>One ${esc(CASE.retailer)} fact for each stage</h3>
-    <p class="lede">Students fill this in on Part 1 of the worksheet first. Then take one fact per stage from the room.</p>
+    <p class="lede">Fill in Part 1 of your worksheet first: one fact for each stage. Then share yours with the class.</p>
     ${loopRows}
     ${chipGroup("strong", S.strong, "Where is the loop strongest?")}${chipGroup("breaks", S.breaks, "Where is it weakest?")}`
     : `<div class="eyebrow">Standing prep question</div>
@@ -905,7 +903,7 @@ function vDecision(di){
   </section>
   <section class="card stack">
     <h3>${cls ? "Vote, then choose" : "Choose one"}</h3>
-    ${cls ? `<p class="lede">Students circle their own vote on the worksheet first. Take a count for each option, then click the one the class goes with.</p>` : `<p class="lede">At least two of these are defensible. No option is the right answer.</p>`}
+    ${cls ? `<p class="lede">Circle your own vote on your worksheet first. Then the class votes, and the option with the most votes is the class pick.</p>` : `<p class="lede">At least two of these are defensible. No option is the right answer.</p>`}
     ${votes}
     <div class="opts">${opts}</div>
   </section>
@@ -956,7 +954,7 @@ function vRipple(di){
   </section>
   <section class="card stack">
     <div class="eyebrow">Before you move on</div>
-    ${field(k+"-rip", TX("rippleQ", `In one sentence, as a group: what did this decision do to ${esc(CASE.retailer)}'s Advocacy and Lifetime Value?`), TX("rippleHint", "") + (isClass()?" Students write theirs on the worksheet first.":""), st.ripple, MIN.rip, 2)}
+    ${field(k+"-rip", TX("rippleQ", `In one sentence, as a group: what did this decision do to ${esc(CASE.retailer)}'s Advocacy and Lifetime Value?`), TX("rippleHint", "") + (isClass()?" Write yours on your worksheet first.":""), st.ripple, MIN.rip, 2)}
     <div class="row"><button class="btn big" type="button" data-gate="${k}rip" id="next-${k}">${di===0?"Go to the strategy shock →":`Go to the ${esc((CASE.board.title||"Board meeting").toLowerCase())} →`}</button><span class="gate" data-gatemsg="${k}rip"></span></div>
   </section>`;
 }
@@ -991,7 +989,7 @@ function vBoard(){
     <div class="memo"><div class="from">${esc(B.from)}</div><p>${esc(B.memo)}</p></div>
     <p class="gate">${isClass()?"The class":"You"} chose <b>${esc(opt(0,S.d1.choice).name)}</b>, then <b>${esc(opt(1,S.d2.choice).name)}</b>. Build on what happened, including what went wrong.</p>
     <div class="callout"><b>${esc(B.asks||"The board will ask")}</b><ul>${CASE.guide.leadership.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-    ${isClass()?`<p class="lede">Give students two minutes to write their own recommendation on the worksheet first. Then build one together here.</p>`:""}
+    ${isClass()?`<p class="lede">Take two minutes to write your own recommendation on your worksheet first. Then we'll build one together here.</p>`:""}
   </section>
   <section class="card stack">
     ${field("b-rec","Recommendation",TX("rec",`Lead with the position. Say what ${esc(CASE.retailer)} should do, why it fits the brand and who pays for it.`),b.rec,MIN.rec,5)}
@@ -1046,7 +1044,7 @@ function vExit(){
       <h3>The tension this week</h3><p>${esc(CASE.debrief.tension)}</p>
       ${strongWeak()}
       <div class="callout" style="font-size:1.05rem"><b>On your worksheet, on your own:</b><ol>${CASE.exit.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>Turn it in on your way out.</div>
-      <div class="row"><button class="btn big" id="exitDone" data-gate="exit" type="button">Finish and save the class record →</button></div></section>`;
+      <div class="row"><button class="btn big" id="exitDone" data-gate="exit" type="button">See the class record →</button></div></section>`;
   }
   const here = S.members.map(m=>{ const absent = !!(S.exit[m]&&S.exit[m].absent);
     return `<label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-present="${esc(m)}" ${absent?"":"checked"}> ${esc(m)}</label>`; }).join("");
@@ -1101,8 +1099,8 @@ function vLog(){
   const cls = isClass();
   return `<section class="card stack">
     <div class="row between"><div class="eyebrow">${cls?"Class record":"Wrap up · decision log"}</div>${cls?"":`<span class="timebox">about ${minOf("log")} min</span>`}</div>
-    <div class="row" style="gap:16px"><h2>${cls?"Save today's class record":"Submit this to Blackboard"}</h2><span class="stamp">✓ ${cls?"Recorded":"Complete"}</span></div>
-    <p class="lede">${cls?"Students turn in their paper worksheets. Keep this record to compare with each section, or to post for students who want to review.":"Download your group's work and upload it to this week's Blackboard group assignment before you leave."}</p>
+    <div class="row" style="gap:16px"><h2>${cls?"Today's class record":"Submit this to Blackboard"}</h2><span class="stamp">✓ ${cls?"Recorded":"Complete"}</span></div>
+    <p class="lede">${cls?"Here's what the class decided today. Download a copy if you'd like one to review. Turn in your worksheet on your way out.":"Download your group's work and upload it to this week's Blackboard group assignment before you leave."}</p>
     <div class="row"><button class="btn big" type="button" id="dlPdf">⬇ Download PDF</button><button class="btn ghost" type="button" id="dlDocx">Download Word</button><button class="btn ghost" type="button" id="copyLog">Copy as text</button></div>
     <p class="gate" id="copyMsg" aria-live="polite"></p>
     <pre class="log" id="logText">${esc(logText())}</pre>
