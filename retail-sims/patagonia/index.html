@@ -56,6 +56,8 @@ a{color:var(--red)}
 .step .mn{font-family:var(--mono);font-size:.72rem;font-weight:500}
 .step.done{border:2px solid var(--ink);background:var(--ink);color:var(--paper)}
 .step.now{border:2px solid var(--ink);background:var(--yellow);color:#17151A;font-weight:800;box-shadow:3px 3px 0 var(--shadow)}
+button.step{font:inherit;text-align:left;cursor:pointer}
+button.step.nav:hover,button.step.nav:focus-visible{box-shadow:3px 3px 0 var(--shadow);transform:translate(-1px,-1px)}
 
 .wrap{max-width:1220px;margin:0 auto;padding:8px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}
 @media (max-width:920px){.wrap{grid-template-columns:1fr}}
@@ -165,7 +167,9 @@ fieldset.modes label{font-weight:400;display:flex;gap:10px;align-items:flex-star
 .person .rl{font-size:.8rem;color:var(--muted);line-height:1.25}
 .asker{border:2px solid var(--ink);border-radius:12px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
 .qbtn{text-align:left;background:var(--soft);border:2px solid var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.9rem;color:var(--ink)}
-.qbtn:hover{background:color-mix(in srgb, var(--yellow) 30%, var(--surface))}
+.qbtn:hover:not(:disabled){background:color-mix(in srgb, var(--yellow) 30%, var(--surface))}
+.qbtn.asked{background:var(--ink);color:var(--paper);border-style:solid;opacity:.75;cursor:default;text-decoration:line-through}
+.qbtn.asked span[aria-hidden]{text-decoration:none;display:inline-block;margin-right:5px}
 .mine{align-self:flex-end;max-width:85%;background:color-mix(in srgb, var(--yellow) 32%, var(--surface));border:2px solid var(--ink);border-radius:16px 16px 4px 16px;padding:10px 14px}
 
 .callout{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:color-mix(in srgb, var(--yellow) 22%, var(--surface))}
@@ -309,7 +313,7 @@ const CASE = {
     {q:"Worn Wear sold nearly 160,000 items last fiscal year for about $13 million. Against Patagonia's $1.47 billion in sales, that is roughly:",
      a:["About 10% of the business","About 1% of the business","About 25% of the business","About 5% of the business"], c:1,
      why:"About 1%. The part of the purpose you find most convincing is carried by a very small part of the business. Worth remembering before you vote on a new category.", ref:"Monday · Worn Wear"},
-    {q:"A customer trades in a fleece at a Patagonia store, then buys a used one in the same cart online. Which stage of the loop is that mainly?",
+    {q:"On patagonia.com a customer puts a new jacket and a used one in the same cart and checks out. Which stage of the loop is that mainly?",
      a:["Outreach — it communicates the brand's values","Innovation — it's a new business model","Transfer — it's where intent becomes adoption","Advocacy — the customer is vouching for the brand"], c:2,
      why:"Transfer: the channel and the moment of use. Innovation is a defensible second thought, which is why the two sit next to each other in today's second decision.", ref:"PIVOTAL handout"},
     {q:"Which of these could a future Patagonia CEO end tomorrow?",
@@ -349,7 +353,15 @@ const CASE = {
                  supplier:"This could move an entire category toward better materials. Nobody else has Patagonia's pull with shoppers.",
                  elena:"I buy Patagonia because they're the best at outdoor gear. I don't need them to sell me sheets.",
                  kayla:"I'd try it. But tell me why you're better than Coyuchi, not just that you're Patagonia."}},
-        {id:"B", name:"Pilot through Worn Wear", desc:"Launch repairable and used home textiles only, inside the one-cart resale channel, before manufacturing anything new.",
+        {id:"B", name:"One limited run for the January white sales", desc:"Make a single, time-boxed run of home textiles for January's white sales. Real product, real demand data, and no permanent category.",
+         fx:{P:-1,I:5,V:3,O:4,T:1,A:-2,L:1,health:-3,supply:0},
+         story:"The run is small, the timing is right, and it sells through in eleven days. Then the question arrives that nobody scheduled: does selling out prove demand, or prove scarcity? The cotton came from a mill Patagonia has never audited, because auditing one takes longer than a single season, and the coalition now reads the sell-out as a yes.",
+         later:"A one-season test produced a number everyone could read whichever way they already leaned.",
+         voices:{cfo:"This is the cheapest real data we can buy. My worry is that a sell-out becomes a mandate before anyone checks the supply chain.",
+                 supplier:"One run doesn't let us invest in anything. Suppliers need to know the orders are still there in year three.",
+                 elena:"A limited edition? That's the thing I'd expect from a brand that wants me to buy more, not keep what I have.",
+                 kayla:"Honestly, limited drops are how I find out I want something. I'd buy it and then want it again in March."}},
+        {id:"C", name:"Pilot through Worn Wear", desc:"Launch repairable and used home textiles only, inside the one-cart resale channel, before manufacturing anything new.",
          fx:{P:1,I:3,V:-1,O:0,T:5,A:2,L:3,health:-2,supply:6},
          story:"The pilot is small and believable: blankets and throws that already exist, sold used, with real demand data inside a season. Revenue is tiny and the platform work costs money. Supply turns out to be the problem nobody predicted — almost nobody trades in a blanket.",
          later:"The pilot taught Patagonia what customers wanted before it made anything new.",
@@ -357,7 +369,7 @@ const CASE = {
                  supplier:"It's a start, but it doesn't help us. There's nothing new to make.",
                  elena:"That feels like them. Used, repaired, nothing new. I'd buy a used camp blanket.",
                  ops:"Everyone forgets the back end. We processed 230,000 items last year with forty people. Blankets are bulky and they don't come back."}},
-        {id:"C", name:"License the standard, not the label", desc:"Sell no home goods. Publish Patagonia's materials and repair standards and certify partners who meet them.",
+        {id:"D", name:"License the standard, not the label", desc:"Sell no home goods. Publish Patagonia's materials and repair standards and certify partners who meet them.",
          fx:{P:2,I:1,V:0,O:5,T:-2,A:1,L:0,health:1,supply:0},
          story:"Patagonia publishes its materials and repair standards and certifies three home brands that meet them. The press is excellent and the cost is almost nothing. Six months on, a reporter asks who audits the certified partners, and the honest answer is that nobody does yet.",
          later:"The standard travelled further than the brand did, and nobody was checking it.",
@@ -365,7 +377,7 @@ const CASE = {
                  supplier:"We'd sign up tomorrow. But a standard nobody inspects is a logo, and you know it.",
                  elena:"So Patagonia's name goes on a mattress made by someone else? What does the name mean then?",
                  jordan:"Certification without audit is the oldest trick in this industry. I'd be asking who checks within the week."}},
-        {id:"D", name:"Decline and close the gap", desc:"No new category. Put the same money into end-of-life for the products Patagonia already sells.",
+        {id:"E", name:"Decline and close the gap", desc:"No new category. Put the same money into end-of-life for the products Patagonia already sells.",
          fx:{P:3,I:2,V:1,O:-2,T:6,A:2,L:2,health:-4,supply:3},
          story:"No new category. The money goes into take-back and end-of-life for what Patagonia already sells. Growth stays flat and the coalition takes its proposal elsewhere. The 85% figure starts to move, slowly, and almost nobody outside the company notices.",
          later:"Patagonia stayed in its lane and spent the money on the gap it had admitted to.",
@@ -392,13 +404,14 @@ const CASE = {
     {
       id:"d2", label:"Decision 2 · Strategy shock", shock:true,
       dynamic:{A:"The watchdog asks specifically how the new home goods line's cotton and wood will be verified.",
-               B:"The watchdog notes that the Worn Wear home goods pilot added no new suppliers.",
-               C:"The watchdog asks who audits the home brands Patagonia has certified to its standards.",
-               D:"The watchdog notes that Patagonia declined to expand, and focuses on the core business."},
+               B:"The watchdog asks which mill supplied the cotton for the January run, and whether Patagonia ever audited it.",
+               C:"The watchdog notes that the Worn Wear home goods pilot added no new suppliers.",
+               D:"The watchdog asks who audits the home brands Patagonia has certified to its standards.",
+               E:"The watchdog notes that Patagonia declined to expand, and focuses on the core business."},
       title:"The authenticity audit",
       guideRef:"Wednesday Shock 3 (the authenticity audit) and the critical source.",
       from:"Chief Impact Officer · three months later",
-      memo:"An independent watchdog has published an audit of purpose-driven brands. Patagonia is credited for disclosing more than anyone, and named for the gap between what it discloses and what it can verify. Leadership wants a response before the next Work in Progress report goes out.",
+      memo:"An independent watchdog has published an audit of purpose-driven brands. Patagonia is credited for disclosing more than any brand in the sector. It is also singled out for how wide the distance is between what it discloses and what it can independently verify. Leadership wants a response before the next Work in Progress report goes out.",
       facts:[
         {t:"Patagonia's Work in Progress report shows emissions rose 2% last fiscal year, against a path that needs roughly 10% annual cuts to reach net zero by 2040.", real:true},
         {t:"39% of factories in scope pay a verified living wage; another 29% pay about 80% of one, and the rest about half.", real:true},
@@ -462,11 +475,14 @@ const CASE = {
         {when:{d1:"A", d2:"B"}, fx:{P:3,A:2,health:-4}, note:"Pausing the new line until it's verified turns the launch into proof that the standards are real, at a real cost to revenue and to the coalition."},
         {when:{d1:"A", d2:"C"}, fx:{P:-3,A:-4}, note:"A Worn Wear campaign while a watchdog questions your new home goods supply chain reads as a change of subject."},
         {when:{d1:"A", d2:"D"}, fx:{P:-2,A:-3}, note:"Staying quiet about a brand-new, unverified category lets the watchdog define what that category means."},
-        {when:{d1:"B", d2:"A"}, fx:{A:2}, note:"The Worn Wear pilot added no new suppliers, so your disclosure has nothing new to explain. The cleanest pair in the set."},
-        {when:{d1:"B", d2:"C"}, fx:{O:2}, note:"Your home goods pilot runs through Worn Wear, so the campaign has something real and new to show."},
-        {when:{d1:"C", d2:"A"}, fx:{P:2,O:2}, note:"You published standards for other companies and then published your own misses. Consistent, and the strongest Outreach position available."},
-        {when:{d1:"C", d2:"D"}, fx:{P:-2,O:-2}, note:"You asked other companies to meet your standards, then said nothing when your own were questioned."},
-        {when:{d1:"D", d2:"A"}, fx:{T:2,A:2}, note:"You put the money into end-of-life and then published the gap, so the dated plan has a budget behind it."}
+        {when:{d1:"B", d2:"A"}, fx:{P:-2,A:-2}, note:"The January run put a mill nobody has audited into production, and you have just published the supplier list that now includes it."},
+        {when:{d1:"B", d2:"B"}, fx:{P:2,A:2,health:-2}, note:"A run that was always going to end is an easy thing to pause. The credibility is real, and the board will notice how little it cost."},
+        {when:{d1:"B", d2:"C"}, fx:{P:-2,O:-3}, note:"A campaign about keeping gear in use, in the same season as a limited edition built to sell out, reads as two different companies talking at once."},
+        {when:{d1:"C", d2:"A"}, fx:{A:2}, note:"The Worn Wear pilot added no new suppliers, so your disclosure has nothing new to explain. The cleanest pair in the set."},
+        {when:{d1:"C", d2:"C"}, fx:{O:2}, note:"Your home goods pilot runs through Worn Wear, so the campaign has something real and new to show."},
+        {when:{d1:"D", d2:"A"}, fx:{P:2,O:2}, note:"You published standards for other companies and then published your own misses. Consistent, and the strongest Outreach position available."},
+        {when:{d1:"D", d2:"D"}, fx:{P:-2,O:-2}, note:"You asked other companies to meet your standards, then said nothing when your own were questioned."},
+        {when:{d1:"E", d2:"A"}, fx:{T:2,A:2}, note:"You put the money into end-of-life and then published the gap, so the dated plan has a budget behind it."}
       ]
     }
   ],
@@ -567,7 +583,7 @@ const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion:
 
 function fresh(){
   const m0 = (CASE.modes || ["group"])[0];
-  const votes = {A:"",B:"",C:"",D:""};
+  const votes = {A:"",B:"",C:"",D:"",E:""};
   return {mode:m0, phase:0, group:"", members:[], startTs:null, pausedAt:null, pausedTotal:0,
     recall:{answers:{}}, loop:{P:"",I:"",V:"",O:"",T:"",A:"",L:""}, strong:"", breaks:"",
     d1:{choice:null, first:"", fit:"", stake:"", risk:"", ripple:"", locked:false, rippled:false, asks:[], votes:{...votes}},
@@ -587,7 +603,8 @@ const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STG = id => ({id, name:id, ...(STAGE_STYLE[id]||{c:"#999999",on:"#17151A"}), ...(CASE.stages.find(s=>s.id===id)||{})});
 const stageName = id => STG(id).name;
-const opt = (d, id) => CASE.decisions[d].options.find(o=>o.id===id);
+const NO_OPT = {id:"—", name:"No choice recorded", desc:"", fx:{}, voices:{}, story:"", later:""};
+const opt = (d, id) => CASE.decisions[d].options.find(o=>o.id===id) || NO_OPT;
 const len = s => (s||"").trim().length;
 const isClass = () => S.mode === "class";
 const phaseKey = () => PH()[S.phase].key;
@@ -735,7 +752,13 @@ $("#pauseBtn").addEventListener("click", ()=>{
 });
 function renderSteps(){
   const ph = PH();
-  $("#steps").innerHTML = ph.map((p,i)=>`<div class="step ${i<S.phase?"done":""} ${i===S.phase?"now":""}" ${i===S.phase?'aria-current="step"':""}><b>${i<S.phase?"✓":String(i+1).padStart(2,"0")}</b><span>${esc(p.label)}${p.min?`<br><span class="mn">${p.min} min</span>`:""}</span></div>`).join("");
+  const reach = Math.max(S.maxPhase||0, S.phase);
+  $("#steps").innerHTML = ph.map((p,i)=>{
+    const inner = `<b>${i<S.phase?"✓":String(i+1).padStart(2,"0")}</b><span>${esc(p.label)}${p.min?`<br><span class="mn">${p.min} min</span>`:""}</span>`;
+    const cl = `step ${i<S.phase?"done":""} ${i===S.phase?"now":""}`;
+    if(i!==S.phase && i<=reach) return `<button type="button" class="${cl} nav" data-step="${i}" title="Go back to ${esc(p.label)}">${inner}</button>`;
+    return `<div class="${cl}" ${i===S.phase?'aria-current="step"':""}>${inner}</div>`;
+  }).join("");
   $("#groupLabel").textContent = S.group ? S.group : (isClass() ? "Class mode" : "No group yet");
   document.body.classList.toggle("classmode", isClass());
   $("#footNote").textContent = isClass()
@@ -818,7 +841,7 @@ function refreshGates(){
     if(g) g.textContent = ok ? "" : GATEMSG[b.dataset.gate]();
   });
 }
-function go(i){ S.phase = i; save(); render(); window.scrollTo({top:0, behavior: REDUCED ? "auto" : "smooth"}); const h = $("#main h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+function go(i){ S.phase = i; S.maxPhase = Math.max(S.maxPhase||0, i); save(); render(); window.scrollTo({top:0, behavior: REDUCED ? "auto" : "smooth"}); const h = $("#main h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
 function goKey(k){ go(idxOf(k)); }
 
 /* =========================================================
@@ -950,7 +973,10 @@ function vRipple(di){
     <div class="row between"><h3>Question a stakeholder</h3><span class="timebox">${2-st.asks.length} of 2 left</span></div>
     <p class="lede">Pick two questions this round. Choose the ones that would change your next decision.</p>
     ${st.asks.length ? `<div class="stack" style="gap:10px">${asked}</div>` : ""}
-    ${used ? `<p class="gate">That's your two questions for this round.</p>` : `<div class="panels">${Object.keys(ASK).map(id=>`<div class="asker">${person(id)}${ASK[id].map((qa,qi)=>`<button class="qbtn" type="button" data-askq="${k}|${id}|${qi}">${esc(qa[0])}</button>`).join("")}</div>`).join("")}</div>`}
+    ${used ? `<p class="gate">That's your two questions for this round.</p>` : `<div class="panels">${Object.keys(ASK).map(id=>`<div class="asker">${person(id)}${ASK[id].map((qa,qi)=>{
+      const done = st.asks.some(a=>a.who===id && a.qi===qi);
+      return `<button class="qbtn${done?" asked":""}" type="button" data-askq="${k}|${id}|${qi}"${done?' disabled aria-disabled="true"':""}>${done?'<span aria-hidden="true">✓ </span><span class="sr">Already asked: </span>':""}${esc(qa[0])}</button>`;
+    }).join("")}</div>`).join("")}</div>`}
   </section>
   <section class="card stack">
     <div class="eyebrow">Before you move on</div>
@@ -1233,6 +1259,7 @@ async function download(kind, btn, msgEl){
 window.__simBuild = {buildPDF, buildDOCX, buildWorksheet};
 
 /* ---------- case guide drawer ---------- */
+let GUIDE_OPENER = null;
 function openGuide(){
   const G = CASE.guide;
   $("#drawer").innerHTML = `<div class="row between"><h3>This week's material</h3><button class="btn ghost small" type="button" id="closeGuide">Close</button></div>
@@ -1251,8 +1278,9 @@ function openGuide(){
     <h4>Sources</h4><ul>${G.sources.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>`;
   $("#drawer").classList.add("open"); $("#scrim").classList.add("open"); $("#closeGuide").focus();
 }
-function closeGuide(){ $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); $("#guideBtn").focus(); }
-$("#guideBtn").addEventListener("click", openGuide);
+function closeGuide(){ $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open");
+  const back = GUIDE_OPENER && $(GUIDE_OPENER); (back || $("#guideBtn")).focus(); GUIDE_OPENER = null; }
+$("#guideBtn").addEventListener("click", ()=>{ GUIDE_OPENER = "#guideBtn"; openGuide(); });
 $("#scrim").addEventListener("click", closeGuide);
 document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if($("#drawer").classList.contains("open")) closeGuide(); $("#dialog").classList.remove("open"); } });
 
@@ -1270,7 +1298,9 @@ function render(){
 function refocus(sel){ const el = $(sel); if(el) el.focus({preventScroll:true}); }
 document.addEventListener("click", e=>{
   const t = e.target.closest("button, a"); if(!t) return;
-  if(t.dataset.guide){ e.preventDefault(); openGuide(); return; }
+  if(t.dataset.guide){ e.preventDefault(); GUIDE_OPENER = t.id ? "#"+t.id : null; openGuide(); return; }
+  if(t.id==="closeGuide"){ e.preventDefault(); closeGuide(); return; }
+  if(t.dataset.step !== undefined){ e.preventDefault(); go(+t.dataset.step); return; }
   if(t.id==="restartLink"){ e.preventDefault(); $("#dialog").classList.add("open"); $("#dlgNo").focus(); return; }
   if(t.id==="dlgNo"){ $("#dialog").classList.remove("open"); return; }
   if(t.id==="dlgYes"){ const mode = S.mode; S = fresh(); S.mode = MODES.includes(mode) ? mode : MODES[0]; try{ localStorage.removeItem(STORE_KEY); }catch(_){} $("#dialog").classList.remove("open"); render(); return; }
@@ -1284,6 +1314,7 @@ document.addEventListener("click", e=>{
   if(t.id==="lock-d2"){ S.d2.locked = true; S.d2.rippled = false; goKey("r2"); return; }
   if(t.id==="runRipple"){ runRipple(+t.dataset.di, t); return; }
   if(t.dataset.askq){ const [k,who,qi] = t.dataset.askq.split("|"), st = S[k]; if(st.asks.length>=2) return;
+    if(st.asks.some(a=>a.who===who && a.qi===+qi)) return;
     const qa = CASE.decisions[k==="d1"?0:1].asks[who][+qi]; st.asks.push({who, qi:+qi, q:qa[0], a:qa[1]}); animAsk = true; save(); render(); animAsk = false; say(`${CASE.personas[who].name} answers: ${qa[1]}`); return; }
   if(t.id==="next-d1"){ goKey("d2"); return; }
   if(t.id==="next-d2"){ goKey("board"); return; }
