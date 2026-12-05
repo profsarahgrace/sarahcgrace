@@ -54,6 +54,8 @@ button{font:inherit;color:inherit}
 .step b{font-family:var(--mono);font-weight:600;font-size:.82rem}
 .step.done{border:2px solid var(--ink);background:var(--ink);color:var(--paper)}
 .step.now{border:2px solid var(--ink);background:var(--yellow);color:#17151A;font-weight:800;box-shadow:3px 3px 0 var(--shadow)}
+button.step{font:inherit;text-align:left;cursor:pointer}
+button.step.nav:hover,button.step.nav:focus-visible{box-shadow:3px 3px 0 var(--shadow);transform:translate(-1px,-1px)}
 
 .wrap{max-width:1220px;margin:0 auto;padding:8px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}
 @media (max-width:920px){.wrap{grid-template-columns:1fr}}
@@ -576,7 +578,13 @@ $("#pauseBtn").addEventListener("click", ()=>{
 });
 function renderSteps(){
   $("#caseTitle").textContent = SIM.title;
-  $("#steps").innerHTML = PHASES.map((p,i)=>`<div class="step ${i<S.phase?"done":""} ${i===S.phase?"now":""}" ${i===S.phase?'aria-current="step"':""}><b>${i<S.phase?"✓":String(i+1).padStart(2,"0")}</b><span>${p.label}<br><span style="font-family:var(--mono);font-size:.72rem;font-weight:500">${p.min} min</span></span></div>`).join("");
+  const reach = Math.max(S.maxPhase||0, S.phase);
+  $("#steps").innerHTML = PHASES.map((p,i)=>{
+    const inner = `<b>${i<S.phase?"✓":String(i+1).padStart(2,"0")}</b><span>${p.label}<br><span style="font-family:var(--mono);font-size:.72rem;font-weight:500">${p.min} min</span></span>`;
+    const cl = `step ${i<S.phase?"done":""} ${i===S.phase?"now":""}`;
+    if(i!==S.phase && i<=reach) return `<button type="button" class="${cl} nav" data-step="${i}" title="Go back to ${esc(p.label)}">${inner}</button>`;
+    return `<div class="${cl}" ${i===S.phase?'aria-current="step"':""}>${inner}</div>`;
+  }).join("");
   $("#whoLabel").textContent = S.name ? S.name : "On your own";
 }
 
@@ -644,7 +652,7 @@ function refreshGates(){
     if(m){ const msg = typeof GATEMSG[g]==="function" ? GATEMSG[g]() : GATEMSG[g]; m.textContent = ok ? "" : msg; }
   });
 }
-function go(i){ S.phase = i; save(); render(); window.scrollTo({top:0, behavior: REDUCED ? "auto" : "smooth"}); const h = $("#main h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+function go(i){ S.phase = i; S.maxPhase = Math.max(S.maxPhase||0, i); save(); render(); window.scrollTo({top:0, behavior: REDUCED ? "auto" : "smooth"}); const h = $("#main h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
 function goKey(k){ go(idxOf(k)); }
 
 /* =========================================================
@@ -993,6 +1001,8 @@ function render(){
 function refocus(sel){ const el = $(sel); if(el) el.focus({preventScroll:true}); }
 document.addEventListener("click", e=>{
   const t = e.target.closest("button, a"); if(!t) return;
+  if(t.id==="closeGuide"){ e.preventDefault(); closeGuide(); return; }
+  if(t.dataset.step !== undefined){ e.preventDefault(); go(+t.dataset.step); return; }
   if(t.id==="restartLink"){ e.preventDefault(); $("#dialog").classList.add("open"); $("#dlgNo").focus(); return; }
   if(t.id==="dlgNo"){ $("#dialog").classList.remove("open"); return; }
   if(t.id==="dlgYes"){ S = fresh(); try{ localStorage.removeItem(STORE_KEY); }catch(_){} $("#dialog").classList.remove("open"); render(); return; }
