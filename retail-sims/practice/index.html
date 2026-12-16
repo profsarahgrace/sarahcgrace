@@ -530,8 +530,9 @@ function loopSVG(cur, prev, showNums, hit){
 }
 
 /* ---------- people: original drawings ---------- */
+let AVN = 0;
 function avatar(id){
-  const p = SIM.personas[id], L = p.look, ink = "#17151A";
+  const p = SIM.personas[id], L = p.look, ink = "#17151A", cid = "av" + (++AVN);
   const back = L.style==="long" ? `<path d="M17 31 Q16 11 32 11 Q48 11 47 31 L48 47 L16 47 Z" fill="${L.hair}" stroke="${ink}" stroke-width="2"/>` : "";
   let front = "";
   if(L.style==="short") front = `<path d="M19 27 Q19 12 32 12 Q45 12 45 27 Q41 19 32 19 Q23 19 19 27 Z" fill="${L.hair}" stroke="${ink}" stroke-width="2"/>`;
@@ -539,9 +540,9 @@ function avatar(id){
   if(L.style==="long") front = `<path d="M19 26 Q20 13 32 13 Q44 13 45 26 Q38 18 30 21 Q24 23 19 26 Z" fill="${L.hair}" stroke="${ink}" stroke-width="2"/>`;
   if(L.style==="hat") front = `<path d="M22 18 Q23 6 32 6 Q41 6 42 18 Z" fill="#C9A66B" stroke="${ink}" stroke-width="2"/><ellipse cx="32" cy="18.5" rx="20" ry="4.2" fill="#C9A66B" stroke="${ink}" stroke-width="2"/>`;
   const glasses = L.glasses ? `<circle cx="27" cy="29" r="4" fill="none" stroke="${ink}" stroke-width="1.6"/><circle cx="37" cy="29" r="4" fill="none" stroke="${ink}" stroke-width="1.6"/><path d="M31 29 L33 29" stroke="${ink}" stroke-width="1.6"/>` : "";
-  return `<svg viewBox="0 0 64 64" role="img" aria-label="Drawing of ${esc(p.name)}"><defs><clipPath id="cl-${id}"><circle cx="32" cy="32" r="30"/></clipPath></defs>
+  return `<svg viewBox="0 0 64 64" role="img" aria-label="Drawing of ${esc(p.name)}"><defs><clipPath id="${cid}"><circle cx="32" cy="32" r="30"/></clipPath></defs>
     <circle cx="32" cy="32" r="30" fill="${L.bg}" stroke="${ink}" stroke-width="2.5"/>
-    <g clip-path="url(#cl-${id})">${back}<rect x="27" y="36" width="10" height="10" fill="${L.skin}" stroke="${ink}" stroke-width="2"/><ellipse cx="32" cy="64" rx="22" ry="17" fill="${L.shirt}" stroke="${ink}" stroke-width="2.5"/>
+    <g clip-path="url(#${cid})">${back}<rect x="27" y="36" width="10" height="10" fill="${L.skin}" stroke="${ink}" stroke-width="2"/><ellipse cx="32" cy="64" rx="22" ry="17" fill="${L.shirt}" stroke="${ink}" stroke-width="2.5"/>
     <circle cx="32" cy="28" r="13" fill="${L.skin}" stroke="${ink}" stroke-width="2.5"/>${front}
     <circle cx="27" cy="29" r="1.7" fill="${ink}"/><circle cx="37" cy="29" r="1.7" fill="${ink}"/>${glasses}
     <path d="M27.5 34 Q32 37.5 36.5 34" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/></g></svg>`;
@@ -763,7 +764,7 @@ function vDecide(){
   const facts = D.facts.map((t,i)=>`<li><span class="num">${i+1}</span><span>${esc(t)}<span class="tag">Scenario</span></span></li>`).join("");
   const opts = D.options.map(o=>`<button class="opt ${st.choice===o.id?"sel":""}" type="button" data-opt="${o.id}" aria-pressed="${st.choice===o.id}"><span class="row between"><span class="k">${o.id}</span>${st.choice===o.id?'<span class="picked">✓ Your pick</span>':""}</span><strong>${esc(o.name)}</strong><span class="d">${esc(o.desc)}</span></button>`).join("");
   return `<section class="card stack">
-    <div class="row between"><div class="eyebrow">Step 3 · Recommend action</div><span class="timebox">about ${PHASES[3].min} min</span></div>
+    <div class="row between"><div class="eyebrow">Step 3 · Decide</div><span class="timebox">about ${PHASES[3].min} min</span></div>
     <h2>${esc(D.title)}</h2>
     <div class="row" style="align-items:flex-start;gap:14px;flex-wrap:nowrap"><div style="width:58px;flex:none" class="person">${avatar("maya")}</div>
       <div class="bubble" style="flex:1"><div class="gate" style="font-family:var(--mono);font-size:.76rem;margin-bottom:4px">${esc(D.from)}</div>${esc(D.memo)}</div></div>
@@ -989,6 +990,7 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if($("#drawer").
 
 /* ---------- render + events ---------- */
 function render(){
+  AVN = 0;
   if(S.phase >= PHASES.length) S.phase = PHASES.length - 1;
   renderSteps(); renderSide(); tick();
   const views = {start:vStart, loop:vLoop, case:vCase, decide:vDecide, ripple:vRipple, wrap:vWrap};
