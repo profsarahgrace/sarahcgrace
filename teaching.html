@@ -427,6 +427,34 @@
 
     .case-note { font-size: 0.8rem; color: var(--mid); margin-top: 16px; }
 
+    /* ── What students carry ── */
+    .carry { background: var(--warm-white); padding: 88px 0; }
+
+    .carry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px 72px;
+    }
+
+    .carry-quote { border-top: 1px solid var(--sage); padding-top: 24px; }
+
+    .carry-quote blockquote {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--walnut);
+    }
+
+    .carry-quote figcaption {
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--mid);
+      margin-top: 14px;
+    }
+
+    .carry-proof { font-size: 0.95rem; color: var(--mid); margin-top: 56px; }
+
     /* ── Student voice banner ── */
     .voice-banner {
       background: var(--sage);
@@ -594,6 +622,7 @@
       .course-card-left, .course-card-right { padding: 40px 28px; }
       .voice-grid { grid-template-columns: 1fr; }
       .case-feature { padding: 40px 28px; }
+      .carry-grid { grid-template-columns: 1fr; gap: 40px; }
       .metrics-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-inner { flex-direction: column; gap: 24px; text-align: center; }
       .footer-links { flex-wrap: wrap; justify-content: center; }
@@ -750,6 +779,32 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- WHAT STUDENTS CARRY -->
+  <section class="carry">
+    <div class="container">
+      <h2 class="section-heading">What students <em>carry with them</em></h2>
+      <div class="carry-grid">
+        <figure class="carry-quote">
+          <blockquote>“The questions she asked and the situations she had us think about expanded my thinking and understanding.”</blockquote>
+          <figcaption>Student, Retail Strategy, University of Arkansas</figcaption>
+        </figure>
+        <figure class="carry-quote">
+          <blockquote>“I loved this class and the way you taught. It’s actually the reason I’m doing marketing now.”</blockquote>
+          <figcaption>Student, Honors Introduction to Marketing, University of Arkansas</figcaption>
+        </figure>
+        <figure class="carry-quote">
+          <blockquote>“Going into this class, I was expecting it to be really boring, because I had no interest in marketing. But now... I feel that I have learned so much, both school-wise and outside of school.”</blockquote>
+          <figcaption>Student, Introduction to Marketing, University of Arkansas</figcaption>
+        </figure>
+        <figure class="carry-quote">
+          <blockquote>“I found this to be a great opportunity to expand my critical thinking skills and really work towards something similar to what I would be doing in the workforce.”</blockquote>
+          <figcaption>Student, Retail Strategy, University of Arkansas</figcaption>
+        </figure>
+      </div>
+      <p class="carry-proof">Instructor ratings as high as 5.00 out of 5, in the 95th percentile university-wide.</p>
     </div>
   </section>
 
