@@ -178,6 +178,17 @@
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .cta-research { width: min-content; }
+    .cta-research .btn-primary { white-space: nowrap; }
+
+    .cta-note {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--mid);
+      margin-top: 12px;
     }
 
     .btn-primary {
@@ -685,7 +696,10 @@
             </p>
           </div>
           <div class="hero-ctas">
-            <a href="https://doi.org/10.1086/741123" target="_blank" rel="noopener" class="btn-primary">Read my research on hygge</a>
+            <div class="cta-research">
+              <a href="https://doi.org/10.1086/741123" target="_blank" rel="noopener" class="btn-primary">Read how people resist hurry</a>
+              <p class="cta-note">My latest peer-reviewed research, in the <em>Journal of the Association for Consumer Research</em></p>
+            </div>
             <a href="teaching.html" class="btn-secondary">Explore my teaching</a>
           </div>
         </div>
