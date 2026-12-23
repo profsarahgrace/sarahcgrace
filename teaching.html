@@ -347,6 +347,27 @@
 
     .course-desc strong { font-weight: 500; color: var(--walnut); }
 
+    .course-quote {
+      border-left: 2px solid var(--sage);
+      padding-left: 24px;
+      margin-top: 12px;
+    }
+
+    .course-quote blockquote {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--walnut);
+    }
+
+    .course-quote figcaption {
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--mid);
+      margin-top: 10px;
+    }
+
     .course-highlights {
       display: flex;
       flex-direction: column;
@@ -455,70 +476,6 @@
 
     .carry-proof { font-size: 0.95rem; color: var(--mid); margin-top: 56px; }
 
-    /* ── Student voice banner ── */
-    .voice-banner {
-      background: var(--sage);
-      padding: 80px 0;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .voice-banner::before {
-      content: '\201C';
-      position: absolute;
-      top: -20px;
-      left: 40px;
-      font-family: var(--font-display);
-      font-size: 280px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.07);
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .voice-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 48px;
-    }
-
-    .voice-label {
-      font-size: 0.72rem;
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(250,247,242,0.55);
-      margin-bottom: 48px;
-    }
-
-    .voice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-
-    .voice-quote {
-      border-top: 1px solid rgba(255,255,255,0.2);
-      padding-top: 28px;
-    }
-
-    .voice-quote-text {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 300;
-      font-style: italic;
-      color: var(--warm-white);
-      line-height: 1.65;
-      margin-bottom: 16px;
-    }
-
-    .voice-quote-source {
-      font-size: 0.7rem;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: rgba(250,247,242,0.45);
-    }
-
     /* ── Metrics ── */
     .metrics {
       background: var(--walnut);
@@ -620,14 +577,12 @@
       .philosophy-grid { grid-template-columns: 1fr; }
       .course-card { grid-template-columns: 1fr; }
       .course-card-left, .course-card-right { padding: 40px 28px; }
-      .voice-grid { grid-template-columns: 1fr; }
       .case-feature { padding: 40px 28px; }
       .carry-grid { grid-template-columns: 1fr; gap: 40px; }
       .metrics-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-inner { flex-direction: column; gap: 24px; text-align: center; }
       .footer-links { flex-wrap: wrap; justify-content: center; }
       .container { padding: 0 24px; }
-      .voice-inner { padding: 0 24px; }
     }
 
     @media (max-width: 480px) {
@@ -776,6 +731,10 @@
               <p class="highlight-text">Cultural Intelligence (CQ) framework applied to real markets</p>
             </div>
           </div>
+          <figure class="course-quote">
+            <blockquote>“It really put into perspective how much culture impacts our lives even when we may not realize it. I will take this knowledge with me for the rest of my life.”</blockquote>
+            <figcaption>Student, International Marketing, CIMBA Italy</figcaption>
+          </figure>
         </div>
       </div>
 
@@ -805,27 +764,6 @@
         </figure>
       </div>
       <p class="carry-proof">Instructor ratings as high as 5.00 out of 5, in the 95th percentile university-wide.</p>
-    </div>
-  </section>
-
-  <!-- STUDENT VOICE -->
-  <section class="voice-banner">
-    <div class="voice-inner">
-      <p class="voice-label reveal">In Students' Words</p>
-      <div class="voice-grid">
-        <div class="voice-quote reveal">
-          <p class="voice-quote-text">"Ideas are stretched and your viewpoint will be changed on how you look at every situation in your daily life and in your professional career."</p>
-          <p class="voice-quote-source">Intro to Marketing student</p>
-        </div>
-        <div class="voice-quote reveal">
-          <p class="voice-quote-text">"Dr. Grace is an enthusiastic and passionate professor. I believe I am now well rounded in the space of Retail Strategy."</p>
-          <p class="voice-quote-source">Retail Strategy student</p>
-        </div>
-        <div class="voice-quote reveal">
-          <p class="voice-quote-text">"One of the most fun and interactive courses I have had. Marketing is a topic where students would get bored if they just memorized things for a test."</p>
-          <p class="voice-quote-source">Honors Intro to Marketing student</p>
-        </div>
-      </div>
     </div>
   </section>
 
