@@ -300,12 +300,14 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 1fr 3fr;
-      gap: 48px;
+      grid-template-columns: 1fr 320px;
+      gap: 88px;
       align-items: start;
     }
 
-    .about-body p {
+    .about-portrait img { width: 100%; max-width: 320px; height: auto; display: block; }
+
+    .about-body p:not(.section-label) {
       font-family: var(--font-display);
       font-size: clamp(1.35rem, 2.2vw, 1.7rem);
       font-weight: 400;
@@ -648,7 +650,7 @@
       .hero { min-height: auto; padding-top: var(--nav-h); }
       .hero-left { padding: 52px 24px 48px; }
 
-      .about-grid { grid-template-columns: 1fr; gap: 8px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
       .beyond-grid { grid-template-columns: 1fr; gap: 40px; }
       .pillars-grid { grid-template-columns: 1fr; }
       .work-cards { grid-template-columns: 1fr; }
@@ -709,11 +711,14 @@
   <section class="about" id="about">
     <div class="container">
       <div class="about-grid">
-        <p class="section-label">About</p>
         <div class="about-body">
+          <p class="section-label">About</p>
           <p>I spent ten years at <strong>Walmart, Target, and Hallmark</strong>, working in consumer insights, brand management, product development, and merchandising. Now I teach students to build businesses that are both commercially excellent and genuinely good.</p>
           <p>I also co-founded the Razorback Retail Consortium, advise honors theses, and teach each summer at CIMBA in northern Italy.</p>
           <p>One question runs through all of it: what changes when people choose with intention instead of by default? I ask it about consumers in my research, about companies in my classroom, and of my students as they work out what kind of career and life they want.</p>
+        </div>
+        <div class="about-portrait">
+          <img src="sarah-grace.jpg" width="340" height="425" loading="lazy" alt="Portrait of Sarah C. Grace" />
         </div>
       </div>
     </div>
