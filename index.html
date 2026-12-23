@@ -279,15 +279,17 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
+      grid-template-columns: 1fr 3fr;
+      gap: 48px;
       align-items: start;
     }
 
     .about-body p {
-      font-size: 1.05rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-weight: 400;
       color: var(--charcoal);
-      line-height: 1.85;
+      line-height: 1.5;
       margin-bottom: 24px;
     }
 
@@ -336,13 +338,13 @@
 
     .beyond-grid {
       display: grid;
-      grid-template-columns: 2fr 3fr;
-      gap: 80px;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
       align-items: center;
     }
 
-    .beyond-grid img { width: 100%; height: auto; display: block; }
-    .beyond .section-heading { margin-bottom: 32px; }
+    .beyond-grid img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+    .beyond .section-heading { font-size: clamp(1.9rem, 3vw, 2.5rem); margin-bottom: 24px; }
 
     .beyond-grid p:not(.section-label) {
       font-size: 1.05rem;
@@ -625,7 +627,8 @@
       .hero { min-height: auto; padding-top: var(--nav-h); }
       .hero-left { padding: 52px 24px 48px; }
 
-      .about-grid, .beyond-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-grid { grid-template-columns: 1fr; gap: 8px; }
+      .beyond-grid { grid-template-columns: 1fr; gap: 40px; }
       .pillars-grid { grid-template-columns: 1fr; }
       .work-cards { grid-template-columns: 1fr; }
 
@@ -684,33 +687,10 @@
   <section class="about" id="about">
     <div class="container">
       <div class="about-grid">
+        <p class="section-label">About</p>
         <div class="about-body">
-          <p class="section-label">About</p>
-          <p>
-            I study consumer culture not from the outside, but from within it — as a former retail executive, 
-            a marketing professor, a community member, and a mother. That inside-outside perspective 
-            is what I bring to every classroom, every research question, and every conversation.
-          </p>
-          <p>
-            Before academia, I spent ten years inside three of America's most influential retail 
-            organizations — <strong>Walmart, Target, and Hallmark</strong> — working across consumer insights, 
-            brand management, product development, merchandising, and competitive positioning. I left that world 
-            with deep conviction that the way we consume shapes who we become, and that business has a genuine 
-            role to play in bending that arc toward something better.
-          </p>
-          <p>
-            My research sits at the intersection of consumer culture, well-being, and the social forces 
-            that shape how people buy, assign meaning, and resist the pressures of modern market life. 
-            I'm particularly interested in how consumers push back against dominant cultural scripts 
-            around time, productivity, and accumulation, and what that resistance reveals about what 
-            people actually value. My teaching brings that research alive for students learning to lead 
-            with purpose in a complicated commercial world.
-          </p>
-          <p>
-            I believe the most powerful insights are the ones that connect disparate dots — 
-            showing how a global force manifests in a local moment, how a business decision 
-            ripples into a cultural one. That's the work I'm here to do.
-          </p>
+          <p>I spent ten years at <strong>Walmart, Target, and Hallmark</strong>, working in consumer insights, brand management, product development, and merchandising.</p>
+          <p>Now I study how people push back against the pressure to do more, buy more, and move faster. I teach students to build businesses that are both commercially excellent and genuinely good.</p>
         </div>
       </div>
     </div>
@@ -720,18 +700,13 @@
   <section class="beyond">
     <div class="container">
       <div class="beyond-grid">
-        <img src="bluff-house-record-nook.jpg" width="899" height="1113" loading="lazy" alt="A reading chair beside a record player at The Bluff House" />
+        <img src="bluff-house-drawing.jpg" width="900" height="375" loading="lazy" alt="Line drawing of The Bluff House with ridges behind it" />
         <div>
           <p class="section-label">Beyond the classroom</p>
-          <h2 class="section-heading">A house built<br><em>for slowing down.</em></h2>
+          <h2 class="section-heading">I study why people want to slow down. <em>My family also built a place to do it.</em></h2>
           <p>
-            My research asks how people push back against the idea that time is money. The Bluff House, 
-            my family's vacation rental above the Buffalo River in Jasper, Arkansas, is where I put that 
-            question into practice.
-          </p>
-          <p>
-            Each piece of furniture had to answer the same questions. Will people gather around it? 
-            Will they rest here? Will it help them slow down?
+            Every piece of furniture at The Bluff House, our vacation rental in Jasper, Arkansas, had to answer 
+            three questions. Will people gather around it? Will they rest here? Will it help them slow down?
           </p>
           <a href="https://www.thebluffhousejasper.com/story.html" target="_blank" rel="noopener" class="btn-secondary">Read the story of the house</a>
         </div>
