@@ -154,52 +154,41 @@
       }
     }
 
-    .hero-eyebrow {
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 28px;
-    }
-
     .hero-name {
       font-family: var(--font-display);
-      font-size: clamp(3.5rem, 6vw, 5.5rem);
-      font-weight: 300;
-      line-height: 1.05;
+      font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.2;
       color: var(--walnut);
       margin-bottom: 8px;
     }
 
-    .hero-name em {
-      font-style: italic;
-      color: var(--walnut-light);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2vw, 1.4rem);
-      font-weight: 300;
-      font-style: italic;
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
       color: var(--mid);
-      margin-bottom: 40px;
-      letter-spacing: 0.02em;
+      margin-bottom: 36px;
     }
 
-    .hero-belief {
-      font-size: 1.05rem;
-      color: var(--charcoal);
-      max-width: 440px;
-      line-height: 1.8;
-      border-left: 2px solid var(--sage-light);
-      padding-left: 24px;
-    }
-
-    .hero-belief strong {
-      font-weight: 500;
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 4.2vw, 3.8rem);
+      text-wrap: balance;
+      font-weight: 300;
+      line-height: 1.08;
       color: var(--walnut);
+      margin-bottom: 28px;
+    }
+
+    .hero-headline em { font-style: italic; color: var(--walnut-light); }
+
+    .hero-intro {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 500px;
+      margin-bottom: 36px;
     }
 
     .hero-ctas {
@@ -341,6 +330,28 @@
       color: var(--mid);
       margin-top: 4px;
     }
+
+    /* ── Beyond the classroom ── */
+    .beyond { background: var(--warm-white); }
+
+    .beyond-grid {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .beyond-grid img { width: 100%; height: auto; display: block; }
+    .beyond .section-heading { margin-bottom: 32px; }
+
+    .beyond-grid p:not(.section-label) {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+
+    .beyond .btn-secondary { margin-top: 12px; }
 
     /* ── Pillars ── */
     .pillars {
@@ -614,7 +625,7 @@
       .hero { min-height: auto; padding-top: var(--nav-h); }
       .hero-left { padding: 52px 24px 48px; }
 
-      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-grid, .beyond-grid { grid-template-columns: 1fr; gap: 48px; }
       .pillars-grid { grid-template-columns: 1fr; }
       .work-cards { grid-template-columns: 1fr; }
 
@@ -629,7 +640,6 @@
       .nav-links { gap: 12px; }
       .nav-links a { font-size: 0.65rem; letter-spacing: 0.08em; }
       .hero-left { padding: 40px 20px 36px; }
-      .hero-belief { font-size: 0.95rem; }
     }
   </style>
 </head>
@@ -641,7 +651,7 @@
     <ul class="nav-links">
       <li><a href="research.html">Research</a></li>
       <li><a href="teaching.html">Teaching</a></li>
-      <li><a href="advising.html">Advising</a></li>
+      <li><a href="advising.html">Honors Advising</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
@@ -649,13 +659,21 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-left">
-      <p class="hero-eyebrow">Marketing Professor · Researcher · Strategist</p>
-      <h1 class="hero-name">Sarah C.<br><em>Grace, PhD</em></h1>
-      <p class="hero-title">Passionate about purpose-driven business.</p>
-      <p class="hero-belief">
-        Creatively illuminating insights to provoke <strong>conversation &amp; change</strong> — 
-        because business, done with purpose, is one of the most powerful forces for good we have.
-      </p>
+      <p class="hero-name">Sarah C. Grace, PhD</p>
+      <p class="hero-eyebrow">Marketing professor · Sam M. Walton College of Business · University of Arkansas</p>
+      <h1 class="hero-headline">How we consume shapes <em>who we become.</em></h1>
+      <div class="hero-intro">
+        <p>
+          At Target, Hallmark, and Walmart, I worked on decisions about what people would find on a shelf. 
+          Today I study what happens on the other side of those decisions. How did faster come to mean better? 
+          Who bears the cost of a low price? And what happens when people decide they'd like to live at a 
+          different pace?
+        </p>
+      </div>
+      <div class="hero-ctas">
+        <a href="https://sarahcgrace.substack.com/p/how-fast-became-normal-part-1" target="_blank" rel="noopener" class="btn-primary">Read “How Fast Became Normal”</a>
+        <a href="teaching.html" class="btn-secondary">Explore my teaching</a>
+      </div>
     </div>
     <div class="hero-right">
       <img src="italy2.jpeg" alt="Sarah C. Grace with students in Paderno del Grappa, Italy" />
@@ -698,6 +716,29 @@
     </div>
   </section>
 
+  <!-- BEYOND THE CLASSROOM -->
+  <section class="beyond">
+    <div class="container">
+      <div class="beyond-grid">
+        <img src="bluff-house-record-nook.jpg" width="899" height="1113" loading="lazy" alt="A reading chair beside a record player at The Bluff House" />
+        <div>
+          <p class="section-label">Beyond the classroom</p>
+          <h2 class="section-heading">A house built<br><em>for slowing down.</em></h2>
+          <p>
+            My research asks how people push back against the idea that time is money. The Bluff House, 
+            my family's vacation rental above the Buffalo River in Jasper, Arkansas, is where I put that 
+            question into practice.
+          </p>
+          <p>
+            Each piece of furniture had to answer the same questions. Will people gather around it? 
+            Will they rest here? Will it help them slow down?
+          </p>
+          <a href="https://www.thebluffhousejasper.com/story.html" target="_blank" rel="noopener" class="btn-secondary">Read the story of the house</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
@@ -705,13 +746,12 @@
       <ul class="footer-links">
         <li><a href="research.html">Research</a></li>
         <li><a href="teaching.html">Teaching</a></li>
-        <li><a href="advising.html">Advising</a></li>
+        <li><a href="advising.html">Honors Advising</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <p class="footer-copy">© 2026 Sarah C. Grace</p>
     </div>
   </footer>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-    // Scroll reveal
-    const reveals = document.querySelectorAll(
+</body>
+</html>

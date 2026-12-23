@@ -354,6 +354,59 @@
       line-height: 1.65;
     }
 
+    /* ── Case from class ── */
+    .case-feature {
+      background: var(--sage-muted);
+      border-left: 3px solid var(--sage);
+      padding: 56px 52px;
+      margin-bottom: 3px;
+    }
+
+    .case-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--walnut-light);
+      margin-bottom: 20px;
+    }
+
+    .case-question {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 300;
+      line-height: 1.25;
+      color: var(--walnut);
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .case-body { max-width: 640px; margin-bottom: 32px; }
+
+    .case-body p {
+      font-size: 0.97rem;
+      color: var(--charcoal);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .btn-case {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--walnut);
+      color: var(--cream);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s;
+    }
+
+    .btn-case:hover { background: var(--gold); }
+
+    .case-note { font-size: 0.8rem; color: var(--mid); margin-top: 16px; }
+
     /* ── Student voice banner ── */
     .voice-banner {
       background: var(--sage);
@@ -520,6 +573,7 @@
       .course-card { grid-template-columns: 1fr; }
       .course-card-left, .course-card-right { padding: 40px 28px; }
       .voice-grid { grid-template-columns: 1fr; }
+      .case-feature { padding: 40px 28px; }
       .metrics-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-inner { flex-direction: column; gap: 24px; text-align: center; }
       .footer-links { flex-wrap: wrap; justify-content: center; }
@@ -536,7 +590,7 @@
     <ul class="nav-links">
       <li><a href="research.html">Research</a></li>
       <li><a href="teaching.html" class="active">Teaching</a></li>
-      <li><a href="advising.html">Advising</a></li>
+      <li><a href="advising.html">Honors Advising</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
@@ -657,9 +711,9 @@
             consumption patterns, community life, and societal values.
           </p>
           <p class="course-desc">
-            Students develop the describe-diagnose-recommend framework used by professional 
-            strategists, applying it to real retail cases through the lens of multi-stakeholder 
-            value creation. The goal is to develop students who can build businesses that are 
+            Students work with the PIVOTAL framework, which follows a company's purpose through 
+            innovation, value, outreach, transfer, advocacy, and lifetime value. They apply it to 
+            real retail cases through the lens of multi-stakeholder value creation. The goal is to develop students who can build businesses that are 
             both commercially excellent and genuinely good.
           </p>
           <div class="course-highlights">
@@ -669,10 +723,27 @@
             </div>
             <div class="course-highlight">
               <div class="highlight-dot"></div>
-              <p class="highlight-text">Real-case consulting deliverables using the describe-diagnose-recommend model</p>
+              <p class="highlight-text">Retail cases and Friday decision simulations built on the PIVOTAL framework (Opresnik, Hollensen &amp; Kotler)</p>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Case from class: Patagonia -->
+      <div class="case-feature reveal">
+        <p class="case-label">Try a case from Retail Strategy</p>
+        <h3 class="case-question">Can you build a billion-dollar business by telling customers <em>not to buy your products?</em></h3>
+        <div class="case-body">
+          <p>
+            You're advising the Patagonia Purpose Trust. A group of sustainable materials suppliers 
+            wants to develop a line of premium home goods with the company. The new revenue could fund 
+            more environmental work. It would also depend on suppliers Patagonia has never audited, 
+            and the Trust won't take on significant debt to pay for it.
+          </p>
+          <p>What would you recommend, and who would pay for it?</p>
+        </div>
+        <a href="retail-sims/patagonia/" class="btn-case">Open the Patagonia simulation</a>
+        <p class="case-note">A classroom simulation. Real company facts are combined with an invented scenario.</p>
       </div>
 
       <!-- Course 3: CIMBA International Marketing -->
@@ -745,7 +816,7 @@
       <ul class="footer-links">
         <li><a href="research.html">Research</a></li>
         <li><a href="teaching.html">Teaching</a></li>
-        <li><a href="advising.html">Advising</a></li>
+        <li><a href="advising.html">Honors Advising</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <p class="footer-copy">© 2026 Sarah C. Grace</p>
